@@ -26,6 +26,7 @@ const createBmp = ({
   compression = 0,
   palette = [],
   gap = [],
+  masks,
   pixels,
 }: {
   width: number;
@@ -34,15 +35,17 @@ const createBmp = ({
   compression?: number;
   palette?: number[];
   gap?: number[];
+  masks?: number[];
   pixels: number[];
 }) => {
-  const offset = 14 + 40 + palette.length * 4 + gap.length;
+  const headerSize = masks ? 108 : 40;
+  const offset = 14 + headerSize + palette.length * 4 + gap.length;
   const buffer = Buffer.alloc(offset + pixels.length);
 
   buffer.write('BM', 0);
   buffer.writeUInt32LE(buffer.length, 2);
   buffer.writeUInt32LE(offset, 10);
-  buffer.writeUInt32LE(40, 14);
+  buffer.writeUInt32LE(headerSize, 14);
   buffer.writeInt32LE(width, 18);
   buffer.writeInt32LE(height, 22);
   buffer.writeUInt16LE(1, 26);
@@ -50,7 +53,10 @@ const createBmp = ({
   buffer.writeUInt32LE(compression, 30);
   buffer.writeUInt32LE(pixels.length, 34);
   buffer.writeUInt32LE(palette.length, 46);
-  palette.forEach((color, i) => buffer.writeUInt32LE(color, 54 + i * 4));
+  masks?.forEach((mask, i) => buffer.writeUInt32LE(mask, 54 + i * 4));
+  palette.forEach((color, i) =>
+    buffer.writeUInt32LE(color, 14 + headerSize + i * 4),
+  );
   buffer.set(gap, offset - gap.length);
   buffer.set(pixels, offset);
 
@@ -89,6 +95,38 @@ describe('decode', () => {
     test('a555', decodeTest('16_a555'));
     test('x444', decodeTest('16_x444'));
     test('x555', decodeTest('16_x555'));
+  });
+
+  test.each([false, true])('scales 16-bit color and alpha masks (toRGBA: %s)', (toRGBA) => {
+    const image = createBmp({
+      width: 2,
+      height: 1,
+      bitPP: 16,
+      compression: 3,
+      masks: [0x7c00, 0x03e0, 0x001f, 0x8000],
+      pixels: [0x00, 0xfc, 0xef, 0x3d],
+    });
+
+    const expected = toRGBA
+      ? [255, 0, 0, 255, 123, 123, 123, 0]
+      : [255, 0, 0, 255, 0, 123, 123, 123];
+
+    expect([...bmp.decode(image, { toRGBA }).data]).toEqual(expected);
+  });
+
+  test('scales a 32-bit mask with its highest bit set', () => {
+    const image = createBmp({
+      width: 1,
+      height: 1,
+      bitPP: 32,
+      compression: 3,
+      masks: [0x3ff00000, 0x000ffc00, 0x000003ff, 0xc0000000],
+      pixels: [0, 0xfc, 0x0f, 0x80],
+    });
+
+    expect([...bmp.decode(image, { toRGBA: true }).data]).toEqual([
+      0, 255, 0, 170,
+    ]);
   });
 
   test('24-bit', decodeTest(24));

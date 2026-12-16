@@ -10,15 +10,15 @@ exports[`decode > 8-bit > RLE 1`] = `"6697bb6ab8078d739fc40bbe558bf4ce"`;
 
 exports[`decode > 8-bit > normal 1`] = `"6697bb6ab8078d739fc40bbe558bf4ce"`;
 
-exports[`decode > 16-bit > 565 1`] = `"aa2751f1e5c305448a9622a926ca3628"`;
+exports[`decode > 16-bit > 565 1`] = `"3455957f032dfbf434c44b87f5f16163"`;
 
-exports[`decode > 16-bit > a444 1`] = `"e16a3905a7a21a0e8f504285fccb3544"`;
+exports[`decode > 16-bit > a444 1`] = `"ffe6eac8b0c189e359b7a3b29c7d6dd4"`;
 
-exports[`decode > 16-bit > a555 1`] = `"6fb3e1971fa948d1cc1fe268a037f05a"`;
+exports[`decode > 16-bit > a555 1`] = `"920f7c915f85ebecbdfc99b420ff232a"`;
 
-exports[`decode > 16-bit > x444 1`] = `"988a4d08bdaf12a32954e81f5794503a"`;
+exports[`decode > 16-bit > x444 1`] = `"34860ef36b597d0728f3f46d000ccd77"`;
 
-exports[`decode > 16-bit > x555 1`] = `"fea6f96b3099726499275ae8b395df02"`;
+exports[`decode > 16-bit > x555 1`] = `"5f14e00671950d59c05c9f79827a1522"`;
 
 exports[`decode > 24-bit 1`] = `"389fa2b1873b5aa14f7ecab58fe96bd9"`;
 
