@@ -70,3 +70,5 @@ dist/
 
 
 ./coverage
+# CI installs with yarn; pnpm-lock.yaml is the lockfile
+yarn.lock
