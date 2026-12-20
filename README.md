@@ -5,7 +5,7 @@
   <p>A pure typescript <code>bmp</code> encoder and decoder.</p>
 </div
 
-[![Codecov](https://img.shields.io/codecov/c/github/hipstersmoothie/bmp-ts.svg?style=for-the-badge)](https://codecov.io/gh/hipstersmoothie/bmp-ts)
+[![Codecov](https://img.shields.io/codecov/c/github/jimp-dev/bmp-ts.svg?style=for-the-badge)](https://codecov.io/gh/jimp-dev/bmp-ts)
 [![code style: prettier](https://img.shields.io/badge/code_style-prettier-ff69b4.svg?style=for-the-badge)](https://github.com/prettier/prettier)
 
 Supports decoding and encoding in all bit depths (1, 4, 8, 16, 24, 32).
