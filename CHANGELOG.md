@@ -1,3 +1,22 @@
+# v1.2.1 (Sat Dec 26 2026)
+
+#### 🐛 Bug Fix
+
+- fix: preserve color and alpha endpoints in BMP bitfields [#37](https://github.com/jimp-dev/bmp-ts/pull/37) ([@JohnAdib](https://github.com/JohnAdib))
+
+#### ⚠️ Pushed to `master`
+
+- Commit the package.json tshy writes, and ignore yarn.lock ([@hipstersmoothie](https://github.com/hipstersmoothie))
+- Tell auto the repo is jimp-dev/bmp-ts ([@hipstersmoothie](https://github.com/hipstersmoothie))
+- Point the repository URL at jimp-dev/bmp-ts ([@hipstersmoothie](https://github.com/hipstersmoothie))
+
+#### Authors: 2
+
+- Andrew Lisowski ([@hipstersmoothie](https://github.com/hipstersmoothie))
+- MrAdib ([@JohnAdib](https://github.com/JohnAdib))
+
+---
+
 # v1.2.0 (Mon Nov 23 2026)
 
 #### 🚀 Enhancement
